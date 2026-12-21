@@ -22,9 +22,9 @@ My current focus is converting that engineering experience into bounded paid del
 
 These are independent engineering projects, not claims of paid client work. See [verification details and limitations](ENGINEERING_PROOF.md).
 
-## Five additional runnable editions
+## Six additional runnable editions
 
-I have published five narrowly scoped, sanitized source editions of larger private projects. These are working demonstrations with focused tests, not full production applications.
+I have published six narrowly scoped, sanitized source editions of larger private projects. These are working demonstrations with focused tests, not full production applications.
 
 | Edition | Engineering capability | Evidence |
 | --- | --- | --- |
@@ -33,8 +33,9 @@ I have published five narrowly scoped, sanitized source editions of larger priva
 | **[SwarmOffice](demos/swarmoffice/)** | Typed business data models and tenant invariants | 8 tests |
 | **[MeTuber](demos/metuber/)** | JavaScript filter registry and canvas image processing | 7 tests + 13-preset registry check |
 | **[SocialMediaManager](demos/socialmediamanager/)** | In-memory content preview and hash-bound review | 8 tests + sample CLI |
+| **[GitHub Architect Bot](demos/github-architect-bot/)** | Offline repository relationship graph and validation | 9 tests + graph CLI |
 
-**[Explore all five editions](demos/)** · [Verification record](demos/VERIFICATION.md). All 38 focused tests passed locally. The original private repositories remain private; no live trading, social posting, customer data, camera access, or production integrations are included.
+**[Explore all six editions](demos/)** · [Verification record](demos/VERIFICATION.md). All 47 focused tests passed locally. The original private repositories remain private; no live trading, social posting, customer data, camera access, or production integrations are included.
 
 ## What I Deliver
 

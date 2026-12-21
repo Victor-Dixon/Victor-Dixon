@@ -1,0 +1,6 @@
+[
+  {"repo":"example/collector","canonical_tier":1,"scanner_status":"blocked","supports":["example/reporting"]},
+  {"repo":"example/reporting","canonical_tier":2,"scanner_status":"pass","supports":["example/dashboard"]},
+  {"repo":"example/dashboard","canonical_tier":3,"scanner_status":"unknown","co_evolves":["example/reporting"]},
+  {"repo":"example/legacy-reports","canonical_tier":5,"scanner_status":"unknown","overlaps":["example/reporting"],"variant_of":["example/reporting"]}
+]
