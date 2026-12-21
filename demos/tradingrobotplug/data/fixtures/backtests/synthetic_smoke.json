@@ -1,0 +1,49 @@
+{
+  "schema": "tradingrobotplug.synthetic_ohlcv.v1",
+  "fixture_id": "synthetic_fixed_signal_smoke_v1",
+  "description": "Fictional OHLCV values for simulator testing; not historical market data.",
+  "symbol": "DEMO",
+  "interval": "5m",
+  "candles": [
+    {
+      "timestamp": "2026-01-05T14:30:00+00:00",
+      "open": 250.0,
+      "high": 250.5,
+      "low": 249.0,
+      "close": 249.5,
+      "volume": 1000
+    },
+    {
+      "timestamp": "2026-01-05T14:35:00+00:00",
+      "open": 249.5,
+      "high": 249.8,
+      "low": 248.4,
+      "close": 248.7,
+      "volume": 1200
+    },
+    {
+      "timestamp": "2026-01-05T14:40:00+00:00",
+      "open": 248.7,
+      "high": 249.0,
+      "low": 246.0,
+      "close": 246.5,
+      "volume": 1400
+    },
+    {
+      "timestamp": "2026-01-05T14:45:00+00:00",
+      "open": 246.5,
+      "high": 251.0,
+      "low": 246.2,
+      "close": 250.5,
+      "volume": 1350
+    },
+    {
+      "timestamp": "2026-01-05T14:50:00+00:00",
+      "open": 250.5,
+      "high": 255.2,
+      "low": 250.0,
+      "close": 255.0,
+      "volume": 1800
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeTuber | Filter studio</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101526;color:#eef2ff}
+body{margin:0 auto;max-width:1000px;padding:36px 20px}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin:0}
+p{color:#b0bdd1;line-height:1.6}label{display:block;font-weight:600;margin:24px 0 8px}
+select{width:100%;max-width:360px;padding:12px;border:1px solid #64748b;border-radius:8px;background:#1c283b;color:white;font:inherit}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+figure{margin:0;overflow:hidden;border-radius:16px;border:1px solid #334155;background:#1c283b}
+canvas{display:block;width:100%;height:auto;background:#111827}figcaption{padding:12px;font-weight:600}
+small{color:#aebed2}
+</style>
+</head>
+<body>
+<h1>MeTuber filter studio</h1>
+<p>Explore image processing on a generated sample. No camera, microphone, upload, or network connection is required.</p>
+<label for="preset">Filter preset</label><select id="preset"></select>
+<div class="panels"><figure><canvas id="source" width="480" height="320"></canvas><figcaption>Original sample</figcaption></figure>
+<figure><canvas id="preview" width="480" height="320"></canvas><figcaption id="result">Filtered sample</figcaption></figure></div>
+<p id="description" aria-live="polite"></p><small>Portfolio edition · CSS and canvas filters · not the full desktop webcam application</small>
+<script src="public/plugins/filter-registry.js"></script>
+<script>
+const registry = window.MeTuberFilterRegistry;
+const filters = window.MeTuberCanvasFilters;
+const source = document.getElementById("source"), preview = document.getElementById("preview");
+const s = source.getContext("2d"), p = preview.getContext("2d");
+const color = s.createLinearGradient(0,0,480,320);
+color.addColorStop(0,"#3345a8"); color.addColorStop(.55,"#9c438e"); color.addColorStop(1,"#ffba68");
+s.fillStyle=color;s.fillRect(0,0,480,320);
+for(const [x,y,r,fill] of [[120,110,68,"#f9d795"],[300,180,105,"#22b8a7"],[390,70,42,"#fb7185"]]){
+  s.beginPath();s.arc(x,y,r,0,Math.PI*2);s.fillStyle=fill;s.fill();
+}
+s.fillStyle="#15203f";s.fillRect(32,236,416,42);
+s.fillStyle="#fff7e8";s.font="bold 22px system-ui";s.fillText("SYNTHETIC COLOR STUDY",48,264);
+const select = document.getElementById("preset");
+for(const preset of registry.plugins){
+  const op=document.createElement("option");op.value=preset.id;op.textContent=preset.name;select.append(op);
+}
+select.value="real-cartoon";
+function render(){
+  const preset=registry.get(select.value);
+  if(!preset)return;
+  preview.style.filter="none";
+  p.clearRect(0,0,preview.width,preview.height);
+  p.drawImage(source,0,0);
+  if(preset.canvasFilter){
+    const data=p.getImageData(0,0,preview.width,preview.height);
+    p.putImageData(filters[preset.canvasFilter](data,{}),0,0);
+  } else {
+    preview.style.filter=registry.getFilter(preset.id,{});
+  }
+  document.getElementById("result").textContent=preset.name;
+  document.getElementById("description").textContent=preset.description;
+}
+select.addEventListener("change",render);render();
+</script>
+</body>
+</html>
