@@ -38,6 +38,21 @@ Start with the [delivery model](FDE_DELIVERY_MODEL.md) for how I would discover 
 | **osrs** | Private | Java/RuneLite automation model, immutable game snapshots, action planning/queueing, WebSocket probe | Supporting Java/system modeling evidence |
 | **TROOP** | Private | Early-stage trading analytics/ML/backtesting scripts plus Azure resource-management shell/ARM tooling | Research/legacy evidence |
 
+## Runnable public editions of private projects
+
+These are separate, sanitized demonstrations in the public profile repository, not public access to the original repositories. They are deliberately offline and use fictional data.
+
+| Edition | Public evidence |
+| --- | --- |
+| [TradingRobotPlug](demos/tradingrobotplug/) | Synthetic backtest and deterministic reporting |
+| [Pixelscape](demos/pixelscape/) | Fixed-step Lua simulation |
+| [SwarmOffice](demos/swarmoffice/) | Typed business models and tenant invariants |
+| [MeTuber](demos/metuber/) | JavaScript image filter and canvas tests |
+| [SocialMediaManager](demos/socialmediamanager/) | In-memory draft preview and review |
+| [GitHub Architect Bot](demos/github-architect-bot/) | Offline fictional relationship graph |
+
+[Run the edition checks](demos/README.md) · [Verification evidence](demos/VERIFICATION.md).
+
 ## Ecosystem / Infrastructure Repositories
 
 | Repository | Visibility | Current use in profile |
