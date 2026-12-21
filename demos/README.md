@@ -1,4 +1,4 @@
-# Five runnable portfolio editions
+# Six runnable portfolio editions
 
 These are deliberately small, independently runnable releases derived from Victor Dixon's private projects. The original repositories and their histories remain private. Each edition can be inspected and run on its own; no Dream.OS services or credentials are needed.
 
@@ -9,6 +9,7 @@ These are deliberately small, independently runnable releases derived from Victo
 | [SwarmOffice](swarmoffice/) | Typed business data and tenant-boundary validation | 8 tests |
 | [MeTuber](metuber/) | Browser filter registry, canvas transformations, local sample page | 7 tests + registry check |
 | [SocialMediaManager](socialmediamanager/) | Local template preview and hash-bound draft review | 8 tests + sample CLI |
+| [GitHub Architect Bot](github-architect-bot/) | Offline repository dependency graph and validation | 9 tests + graph CLI |
 
 ## Reproduce
 
