@@ -39,24 +39,13 @@ Implemented and exercised an allowlisted request path for exact-revision isolate
 
 ### Selected Engineering Projects
 
-**Dream.OS — Multi-Agent Automation Runtime**  
-Python message-driven automation system for repository work using structured tasks, routing, guarded execution, agent coordination, policy checks, and verification before closure.
+- **[Invoice Desk](https://victor-dixon.github.io/invoice-desk/) — Business workflow automation:** JavaScript CSV intake, duplicate/invalid-record review, deterministic totals and export. Build check and 17/17 tests passed; live fictional-sample queue filters verified.
+- **[ProjectScanner](https://github.com/Victor-Dixon/projectscanner) — Python source inventory:** machine-readable project reports; pinned regression CI recorded 119 passing tests and one warning.
+- **[HomeSchool Mastery](https://github.com/Victor-Dixon/HomeSchool_Mastery) — Flask/Jinja/SQLite:** adaptive lesson generation and grading. Canonical CI passed; seven direct pure test functions and additional seeded cases passed at the observed newer revision.
+- **Dream.OS / AgentTools:** structured task and coordination tooling, operator-facing reports, verification and failure handling.
+- **Dream.OS Swarm Brain / website deployment:** FastAPI/SQLite service and controlled CI/CD workflows.
 
-**AgentTools / WE ARE SWARM — Public**  
-Python multi-agent coordination and developer tooling with messaging, shared memory, task coordination, consensus, conflict detection, verification helpers, CLI workflows, and MCP-oriented integrations.
-
-**ProjectScanner — Public**  
-Python repository intelligence tool that scans local/GitHub projects, extracts source structure, and exports machine-readable evidence for cleanup, consolidation, documentation, and planning.
-
-**Dream.OS Swarm Brain**  
-FastAPI/SQLite service for task, event, project, and closeout state; JSON feed export; queue classification; protected operations; advisory search; and Linux/VPS workflows.
-
-**Governed Website Deployment System**  
-Multi-domain CI/CD workflow with canonical source roots, changed-site detection, strict dry-runs, SFTP deployment, live HTTPS/content verification, and scoped rollback procedures.
-
-### Additional Project Experience
-
-HomeSchool Mastery (Flask/Jinja/SQLite education platform), Network Scanner (Python defensive networking), TradingRobotPlug (deterministic backtesting/paper-readiness), GitHub Architect Bot (repository governance automation), MeTuber (PyQt/OpenCV real-time video), Digital Dreamscape (Luau/Rojo gameplay systems), local Ollama provider operations, social automation/sentiment tooling, and conversation-memory/retrieval systems.
+Additional project-based experience: deterministic trading/backtesting research, defensive networking, GitHub portfolio tooling, PyQt/OpenCV, Luau/Rojo, local Ollama and data retrieval. [One-page engineering portfolio](PORTFOLIO.md).
 
 ### Education
 
