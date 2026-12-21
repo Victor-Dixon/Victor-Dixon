@@ -10,6 +10,18 @@ I build Python services, APIs, agent workflows, and verification pipelines with 
 
 My current focus is converting that engineering experience into bounded paid delivery and focused products. Portfolio work is not represented here as completed client engagements.
 
+## Start here: three working project examples
+
+**[View my one-page engineering portfolio](PORTFOLIO.md)** — project demos, exact source revisions, verification results and honest scope limits.
+
+| Project | Business problem | Evidence |
+| --- | --- | --- |
+| **[Invoice Desk](https://victor-dixon.github.io/invoice-desk/)** | Prepare completed jobs for billing without hiding exceptions | Public demo checked in a browser; 17/17 automated tests at a pinned revision. [Source](https://github.com/Victor-Dixon/invoice-desk) |
+| **[ProjectScanner](https://github.com/Victor-Dixon/projectscanner)** | Get a repeatable inventory of local source files and structured project reports | [CI evidence](https://github.com/Victor-Dixon/projectscanner/actions/runs/47829282005): 119 passed, 1 warning at the observed default head. |
+| **[HomeSchool Mastery](https://github.com/Victor-Dixon/HomeSchool_Mastery)** | Create adaptive lessons, grade responses and track learning locally | [Canonical CI](https://github.com/Victor-Dixon/HomeSchool_Mastery/actions/runs/45739221754) passed; seven direct pure tests, 100 seeded cases and eight additional grading checks independently passed at the observed newer revision. |
+
+These are independent engineering projects, not claims of paid client work. See [verification details and limitations](ENGINEERING_PROOF.md).
+
 ## What I Deliver
 
 | Business problem | Typical bounded outcome | Acceptance evidence |
@@ -36,7 +48,8 @@ If you are reviewing this profile for engineering ability, start here:
 | Public project | What to inspect | Verification signal |
 | --- | --- | --- |
 | **[AgentTools / WE ARE SWARM](https://github.com/Victor-Dixon/AgentTools)** | Python package structure, multi-agent coordination, MCP/CLI entry points, conflict/work-proof systems | Blocking package/core gate checks clean-wheel installation and focused tests; a broader legacy audit is advisory |
-| **[ProjectScanner](https://github.com/Victor-Dixon/projectscanner)** | Repository scanning, source-structure extraction, JSON/Markdown evidence exports, explicit known unknowns | `pytest -q` regression gate and reproducible local scan path |
+| **[Invoice Desk](https://github.com/Victor-Dixon/invoice-desk)** | CSV job intake, billing readiness, exception review | 17 passing tests plus live fictional-sample/filter verification |
+| **[ProjectScanner](https://github.com/Victor-Dixon/projectscanner)** | Local repository inventory, source-structure extraction, JSON/Markdown evidence exports, explicit known unknowns | Pinned CI regression: 119 passed, 1 warning; documented local scan path |
 | **[Network Scanner](https://github.com/Victor-Dixon/network-scanner)** | ARP discovery, TCP/banner helpers, vulnerability/reputation tooling, experimental anomaly detection | Documented regression testing plus explicit non-production boundaries |
 | **[HomeSchool Mastery](https://github.com/Victor-Dixon/HomeSchool_Mastery)** | Flask/Jinja/SQLite app, student/admin workflows, local persistence, mastery/game systems | Canonical pytest suite plus explicit learner-data safety guidance |
 
