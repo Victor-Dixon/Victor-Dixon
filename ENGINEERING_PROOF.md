@@ -63,7 +63,7 @@ python -m pip install -e .
 projectscanner scan /path/to/local/sample --output ./scan-output
 ```
 
-See the [pinned README](https://github.com/Victor-Dixon/projectscanner/blob/9a092002f0e0a08795eb5b49562436554b969484/README.md) for environment and regression-test dependencies. The [Scanner Snapshot CI run](https://github.com/Victor-Dixon/projectscanner/actions/runs/47829282005) at that revision reports successful regression and scanner steps; this is CI evidence, not a local rerun of the example above.
+See the [pinned README](https://github.com/Victor-Dixon/projectscanner/blob/9a092002f0e0a08795eb5b49562436554b969484/README.md) for environment and regression-test dependencies. The [Scanner Snapshot CI run](https://github.com/Victor-Dixon/projectscanner/actions/runs/47829282005) at that revision reports successful regression and scanner steps. Review of the run's job log found **119 passed, 1 warning**. The run matches the observed default-branch revision on 2026-12-21; this is CI evidence, not a local rerun of the example above.
 
 Engineering signal: evidence generation, domain boundaries, and honest failure/unknown documentation.
 
@@ -114,11 +114,13 @@ Representative verification path:
 ```bash
 git clone https://github.com/Victor-Dixon/HomeSchool_Mastery.git
 cd HomeSchool_Mastery/lessons_lan
-python -m pip install -r requirements.txt
-pytest -q
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
 ```
 
 Engineering signal: an end-to-end local application with persistence, roles, tests, and operator/data-safety concerns.
+
+**Evidence reviewed 2026-12-21:** [canonical CI](https://github.com/Victor-Dixon/HomeSchool_Mastery/actions/runs/45739221754) passed `python -m pytest -q` at [8c37081](https://github.com/Victor-Dixon/HomeSchool_Mastery/commit/8c37081e5bdabb6236fa9253c754cb1d53830ab0). The [comparison to observed default head f4c897d](https://github.com/Victor-Dixon/HomeSchool_Mastery/compare/8c37081e5bdabb6236fa9253c754cb1d53830ab0...f4c897d292d067fe24eaa5705d0ee896ac2daa47) shows one subsequent commit modifying only eight Markdown planning/readiness files, not app or test source. At that newer head, a separate offline stdlib harness retrieved and hash-checked six exact blobs (three pure modules and three test files), executed all seven existing pure test functions directly, then passed 100 seeded adaptive-lesson/reward cases and eight additional grading checks. No student database or app startup was used. The direct test-function harness did not run pytest fixtures or constitute a full Flask/persistence test suite.
 
 ---
 
@@ -142,7 +144,7 @@ node build.cjs --check
 node --test test.cjs ui-smoke.cjs
 ```
 
-Results: build consistency passed; **17 tests passed, 0 failed, 0 skipped**, including simulated UI tests. [Pages deployment run](https://github.com/Victor-Dixon/invoice-desk/actions/runs/47111224510) reports successful build and deployment separately. The local tests do not establish real-browser, payment-provider, or live customer integration coverage; the demo URL was not independently loaded during this verification.
+Results: build consistency passed; **17 tests passed, 0 failed, 0 skipped**, including simulated UI tests. [Pages deployment run](https://github.com/Victor-Dixon/invoice-desk/actions/runs/47111224510) reports successful build and deployment separately. A separate live-browser check on 2026-12-21 loaded the fictional nine-job sample: 2 ready ($1,735.00), 4 needing review, and 3 excluded. The Ready, Needs review, Excluded and All jobs filters each displayed the expected row count. This establishes the sample and filters on the public demo, not real customer, payment-provider or live invoicing integration.
 
 Engineering signal: a concrete business-operations workflow with deterministic rules and reproducible verification.
 
