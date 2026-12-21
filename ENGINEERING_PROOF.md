@@ -59,9 +59,11 @@ Representative verification path:
 git clone https://github.com/Victor-Dixon/projectscanner.git
 cd projectscanner
 python -m pip install -e .
-pytest -q
-python main.py --scan . --export-context
+# Replace this path with a local sample project you own.
+projectscanner scan /path/to/local/sample --output ./scan-output
 ```
+
+See the [pinned README](https://github.com/Victor-Dixon/projectscanner/blob/9a092002f0e0a08795eb5b49562436554b969484/README.md) for environment and regression-test dependencies. The [Scanner Snapshot CI run](https://github.com/Victor-Dixon/projectscanner/actions/runs/47829282005) at that revision reports successful regression and scanner steps; this is CI evidence, not a local rerun of the example above.
 
 Engineering signal: evidence generation, domain boundaries, and honest failure/unknown documentation.
 
@@ -118,6 +120,32 @@ pytest -q
 
 Engineering signal: an end-to-end local application with persistence, roles, tests, and operator/data-safety concerns.
 
+---
+
+### 5. Invoice Desk
+
+**Repository:** https://github.com/Victor-Dixon/invoice-desk
+
+**Demo:** [Invoice Desk on GitHub Pages](https://victor-dixon.github.io/invoice-desk/) — use fictional sample records, not customer data.
+
+What to verify:
+
+- A standalone invoice-readiness workflow with sample records, CSV import/export, and a human-review queue.
+- Invalid dates, missing purchase-order information, duplicate records, and invalid monetary values are held for review.
+- Ready totals use integer cents; CSV exports neutralize spreadsheet formula prefixes.
+- The published HTML can be checked against the source build.
+
+Verification at [commit 6fff8b43](https://github.com/Victor-Dixon/invoice-desk/commit/6fff8b43c6cd0e63f9bc437cad48875237c6a519), independently executed against six matching source blobs (Node.js v24.24.0):
+
+```bash
+node build.cjs --check
+node --test test.cjs ui-smoke.cjs
+```
+
+Results: build consistency passed; **17 tests passed, 0 failed, 0 skipped**, including simulated UI tests. [Pages deployment run](https://github.com/Victor-Dixon/invoice-desk/actions/runs/47111224510) reports successful build and deployment separately. The local tests do not establish real-browser, payment-provider, or live customer integration coverage; the demo URL was not independently loaded during this verification.
+
+Engineering signal: a concrete business-operations workflow with deterministic rules and reproducible verification.
+
 ## Private systems represented through sanitized evidence
 
 Several of my larger systems are private because they contain operational infrastructure, portfolio governance, deployment configuration, or other non-public working material. I do not ask reviewers to accept those systems on trust. The profile contains sanitized case studies that describe architecture, decisions, verification, and outcomes without exposing credentials or private configuration.
@@ -163,9 +191,10 @@ I do not use these as substitutes for engineering evidence:
 If you only have ten minutes:
 
 1. Read the top of the profile README.
-2. Open AgentTools and inspect `pyproject.toml` plus `.github/workflows/swarm_ci.yml`.
-3. Open ProjectScanner and inspect its known-unknown section plus test command.
-4. Open Network Scanner and inspect its implemented/not-implemented split and tests.
-5. Open one case study and look for problem → implementation decision → verification → outcome.
+2. Open Invoice Desk, load the fictional sample, and inspect the pinned test evidence.
+3. Open AgentTools and inspect `pyproject.toml` plus `.github/workflows/swarm_ci.yml`.
+4. Open ProjectScanner and inspect its known-unknown section plus test command.
+5. Open Network Scanner and inspect its implemented/not-implemented split and tests.
+6. Open one case study and look for problem → implementation decision → verification → outcome.
 
 That sequence gives a better picture of my engineering ability than repository count or generated screenshots.
